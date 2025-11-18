@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Encontrado</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color-scheme: light;
+        }
+        body {
+            margin: 0;
+            padding: 16px;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #ffffff;
+            padding: 24px 20px 28px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+        .pet-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f97316;
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.6rem;
+            margin: 4px 0 8px;
+            color: #111827;
+        }
+        h1 span {
+            color: #f97316;
+        }
+        p {
+            margin: 4px 0;
+            color: #4b5563;
+            font-size: 0.98rem;
+        }
+        .info {
+            margin-top: 12px;
+            padding: 12px 14px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .info-row {
+            margin-bottom: 6px;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #111827;
+        }
+        .info-value {
+            color: #374151;
+        }
+        .btn-group {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        button, .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+        }
+        button:active, .btn-link:active {
+            transform: scale(0.97);
+            box-shadow: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+        }
+        .btn-outline {
+            background: white;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+        .btn-outline:hover {
+            background: #f9fafb;
+        }
+        .hint {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        .footer {
+            margin-top: 18px;
+            font-size: 0.72rem;
+            color: #9ca3af;
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 16px 22px;
+                border-radius: 16px;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <!-- FOTO DO PET (opcional) -->
+    <!-- Para usar foto real, troque o src pela foto (ex.: nina.jpg) e coloque a imagem na mesma pasta -->
+    <img src="Gohan.jpg.png" alt="Pet" class="pet-photo">
+
+    <!-- NOME DO PET -->
+    <h1>Olá! Eu sou o <span id="petNome">Gohan</span> 🐾</h1>
+    <p>Obrigado por cuidar de mim! Use uma das opções abaixo para falar com meu dono.</p>
+
+    <div class="info">
+        <div class="info-row">
+            <span class="info-label">Nome do pet:</span>
+            <span class="info-value" id="petNomeInfo">Seu Pet</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Responsável:</span>
+            <span class="info-value" id="nomeDono">Ligiane</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Telefone:</span>
+            <span class="info-value" id="telefone">(62) 98110-9265</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">WhatsApp:</span>
+            <span class="info-value" id="whatsapp">62981109265</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Observações:</span>
+            <span class="info-value" id="observacoes">
+                Sou dócil, posso estar assustado. Por favor, mantenha-me em um lugar seguro até meu dono chegar. ❤️
+            </span>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <a id="linkLigar" class="btn-link btn-outline">
+            📞 Ligar para o dono
+        </a>
+        <button class="btn-primary" onclick="enviarLocalizacao()">
+            📍 Enviar minha localização pelo WhatsApp
+        </button>
+    </div>
+
+    <p class="hint">
+        Se aparecer um pedido de permissão de localização, toque em <strong>Permitir</strong> para ajudar o dono a me encontrar mais rápido.
+    </p>
+
+    <div class="footer">
+        Tag NFC para pets • Página de demonstração
+    </div>
+</div>
+
+<script>
+// Atualiza o link de ligar automaticamente com base no telefone mostrado
+function atualizarLinkLigar() {
+    const telefoneTexto = document.getElementById("telefone").innerText;
+    const numeroLimpo = telefoneTexto.replace(/[^0-9]/g, "");
+    const linkLigar = document.getElementById("linkLigar");
+    linkLigar.href = "tel:+55" + numeroLimpo;
+}
+atualizarLinkLigar();
+
+// Mantém nome do pet sincronizado nos campos
+(function syncNomePet() {
+    const nome = document.getElementById("petNome").innerText;
+    document.getElementById("petNomeInfo").innerText = nome;
+})();
+
+// Função para enviar localização via WhatsApp
+function enviarLocalizacao() {
+    if (!navigator.geolocation) {
+        alert("Seu dispositivo não suporta geolocalização.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+        const numero = document.getElementById("whatsapp").innerText.replace(/[^0-9]/g, "");
+        const nomePet = document.getElementById("petNome").innerText;
+
+        const mensagem = encodeURIComponent(
+`Olá! Encontrei o seu pet ${nomePet}.
+
+📍 Localização aproximada:
+${mapsUrl}
+
+Lat: ${lat.toFixed(6)}
+Lng: ${lng.toFixed(6)}
+
+Posso aguardar em um local seguro até você chegar.`
+        );
+
+        const link = `https://wa.me/55${numero}?text=${mensagem}`;
+        window.location.href = link;
+    }, function(err) {
+        if (err.code === 1) {
+            alert("Permita o acesso à localização para enviar o ponto exato ao dono.");
+        } else {
+            alert("Não foi possível obter a localização. Tente novamente em um local aberto.");
+        }
+    });
+}
+</script>
+</body>
+</html>
